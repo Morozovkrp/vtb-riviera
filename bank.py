@@ -10,7 +10,7 @@ from aiogram.filters import Command
 from aiogram.types import Message
 
 TOKEN = os.getenv("BOT_TOKEN", "").strip()
-OWNER_ID = int(os.getenv("OWNER_ID", "8980410327"))
+OWNER_ID = int(os.getenv("OWNER_ID", "7462991035"))
 
 if not TOKEN:
     raise RuntimeError("Не указан BOT_TOKEN")
