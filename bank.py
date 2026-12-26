@@ -311,7 +311,9 @@ def is_banned(user_id):
 
 def staff_check(message):
     return is_staff(message.from_user.id)
-    def help_text():
+
+
+def help_text():
     return (
         "🏦 ВТБ RIVIERA — экономика\n\n"
         "Основное:\n"
@@ -372,49 +374,6 @@ def staff_check(message):
         "/removecreator ID\n"
         "/admins\n"
         "/stats"
-    )
-
-
-def main_keyboard():
-    return InlineKeyboardMarkup(inline_keyboard=[
-        [
-            InlineKeyboardButton(
-                text="💳 Баланс",
-                callback_data="menu_balance"
-            ),
-            InlineKeyboardButton(
-                text="🏦 Банк",
-                callback_data="menu_bank"
-            )
-        ],
-        [
-            InlineKeyboardButton(
-                text="🎰 Казино",
-                callback_data="menu_casino"
-            ),
-            InlineKeyboardButton(
-                text="🏛 Казна",
-                callback_data="menu_treasury"
-            )
-        ],
-        [
-            InlineKeyboardButton(
-                text="📖 Помощь",
-                callback_data="menu_help"
-            )
-        ]
-    ])
-
-
-@dp.message(Command("start"))
-async def cmd_start(message: Message):
-    ensure_user(message.from_user)
-    await message.answer(
-        "🏦 ВТБ RIVIERA\n\n"
-        "Добро пожаловать в банковскую систему RIVIERA.\n"
-        "Твой аккаунт успешно создан.\n\n"
-        f"Стартовый баланс: {fmt(START_BALANCE)} ₽",
-        reply_markup=main_keyboard()
     )
 
 
