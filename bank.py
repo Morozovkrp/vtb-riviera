@@ -1158,3 +1158,14 @@ async def cmd_treasurystats(message: Message):
         )
 
     await message.answer("\n".join(lines))
+
+async def main():
+    await init_db()
+    bot = Bot(token=BOT_TOKEN)
+    dp = Dispatcher()
+    dp.include_router(router)
+    await dp.start_polling(bot)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
