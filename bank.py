@@ -219,7 +219,7 @@ def person_name(user_id):
     user = get_user(user_id)
     if user:
         name = user[2] or (f"@{user[1]}" if user[1] else "Игрок")
-           return f"{name} ({user_id})"
+        return f"{name} ({user_id})"
     return str(user_id)
 
 
